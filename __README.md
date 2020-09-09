@@ -22,4 +22,4 @@ In order to update the wiki from the current documentation state, and push the w
 
 - Only push documentation to the wiki from the `master` branch. This ensures that all documentation updates have been through PR and merged before being pushed "live".
 
-- Docs should only go "one-way" -- from the main `documentation` folder to the wiki, not the other way. So please don't edit the wiki directly on Github, or else you risk any changes being over-written the next time the docs folder is "published".
+- Docs should only go "one-way" -- from the main `documentation` folder _to_ the wiki, not the other way. So please don't edit the wiki directly on Github, or else you risk any changes being over-written the next time the docs folder is "published".
