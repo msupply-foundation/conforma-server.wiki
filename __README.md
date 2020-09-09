@@ -1,4 +1,4 @@
-NOTE: Subtree not set up yet, will wait till proper repo is made.
+NOTE: Subtree not set up yet, will wait till proper repo is made. (Work in progress)
 
 ## Intro
 
