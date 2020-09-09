@@ -9,7 +9,3 @@ Please see [ReadMe](__README) for information about maintaining this documentati
 - [API Specification](API)
 - [Triggers & Actions](Triggers-and-Actions)
 - [Dynamic Expressions/Queries](Query-Syntax)
-
-This links to a [deeper file](internal-file)
-
-![Image link](images/database-schema-wip.png)
