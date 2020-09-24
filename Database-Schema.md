@@ -8,6 +8,7 @@ Here is the overall schema (work in progress):
 
 ## Detailed areas
 
-- [Permissions]
-- [Application Template]
+- [Permissions](Database-Schema-Permission)
+- [Application Template](Database-Schema-Template)
+- [Application](Database-Schema-Application)
 - [Reviews]
