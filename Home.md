@@ -1,12 +1,37 @@
-## **The mSupply Foundation Application Manager** server repo -- Development Documentation.
+## **The mSupply Foundation Application Manager** server
+
+### Development Documentation.
 
 Please see [ReadMe](__README) for information about maintaining this documentation.
 
 #### Contents
 
+**General**
+
+- [Overview](Overview)
 - [Glossary](Glossary)
+
+**Database**
+
 - [Database Schema](Database-Schema)
+  - [Permissions](Database-Schema-Permission)
+  - [Application Template](Database-Schema-Template)
+  - [Application](Database-Schema-Application)
+  - [Reviews](Database-Schema-Reviews)
+  - [Questions/Elements](Elements-Questions)
+
+**Modules**
+
 - [API Specification](API)
 - [Triggers & Actions](Triggers-and-Actions)
+  - [Action plugin spec](Action-plugin-specification)
+  - [List of Action plugins](List-of-Action-plugins)
 - [Dynamic Expressions/Queries](Query-Syntax)
+
+**Misc**
+
+- [List of useful Database functions (to be added)](Funcions)
+
+**External**
+
 - [Front-end Docs](https://github.com/openmsupply/application-manager-web-app/wiki)
