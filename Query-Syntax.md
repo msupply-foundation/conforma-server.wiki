@@ -2,7 +2,7 @@
 
 This module is in `src/modules/expression-evaluator`, structured as its own package for standalone development.
 
-The current build of the module is published to Github packages so it can be easily imported into both front- and back-end projects. See **Installation** at the end of this page for instructions on how to make it work in your environment.
+The current build of the module is published to Github packages so it can be easily imported into both front- and back-end projects. See [Installation](#installation) at the end of this page for instructions on how to make it work in your environment, or [Development](#development) for information on further development of the module, including a browser-based GUI expression builder.
 
 Run `yarn test` to see it in action.
 
@@ -130,7 +130,7 @@ The `evaluateExpression` function expects each expression to be passed along wit
 - Input: A single child node whose `value` is an object with the following properties:
   - `objectIndex` (optional) -- the index of the `objects` array that contains the object this node is interested in. If this property is not defined, it defaults to `0`, so you'd usually only include it if you were supplying more than one object to the whole expression.  
     _Note: Each node can only return **one** object property_
-  - `property` -- the name of the field whose value is to be extracted. Can be a nested property, written in dot notation (e.g. `questions.q2`) (but cannot yet traverse into arrays.)
+  - `property` -- the name of the field whose value is to be extracted. Can be a nested property, written in dot notation (e.g. `questions.q2`) (but cannot yet get specific elements from arrays.)
 - Output: the value specified in `property` of any type.
 
 **Example**:
@@ -197,7 +197,7 @@ Performs queries on connected GraphQL interface.
   - 1st child node returns a **string** representing the GraphQL query
   - 2nd child node returns an **array** of field names for the query's associated variables object. If no variables are required for the query, pass an empty array (i.e. `{ value: [] }`).
   - 3rd...N-1 child nodes return the values of the fields for the variables object -- one node for each field in the previous node's array.
-  - The Nth (last) child node returns a **string** stating the node in the returned GraphQL object that is required. E.g. `applications.name` Because GraphQL returns results as nested objects, to get an output in a "simple type", a node in the return object tree is needed. (See examples below and in `TestData`)
+  - The Nth (last) child node returns a **string** stating the node in the returned GraphQL object that is required. E.g. `applications.name` Because GraphQL returns results as nested objects, to get an output in a "simple type", a node in the return object tree is needed. (See examples below and in `TestData`). This last node is optional -- if not provided, the whole result object will be returned unmodified.
 - Output: the returned GraphQL node can be either `string`, `number`, `boolean`, `array`, or `object`. If the output is an object, it will be returned as follows:
 
   - If there is only one field, only the value of the field will be returned.
@@ -222,6 +222,39 @@ Performs queries on connected GraphQL interface.
   ] }
 ```
 
+## API
+
+Performs GET requests to public API endpoints.
+
+- Input: _(note: basically the same as GraphQL)_
+  - 1st child node returns a **string** containing the url of the API endpoint
+  - 2nd child node returns an **array** of field names for the url query parameters. If no query parameters are required, pass an empty array (i.e. `{ value: [] }`).
+  - 3rd...N-1 child notes return the values for the query parameters in the 2nd node -- one node for each field name
+  - Nth (last) child node returns a **string** stating the field/property of the return JSON object that is required. This is optional -- if not supplied the complete response data is returned (which is what you'd want if expecting something other than JSON object).
+- Output: returned value can be any type. If is is an object, will be simplified according to the same rules as the **GraphQL** operator (above)  
+  Note: if an array of objects is returned, the selected field (specified in the last input node) will apply to each object in the array.
+
+**Example**:
+
+This expression queries our `check-unique` to test if the username "druglord" is availabe. The full url would be:  
+`http://localhost:8080/check-unique?type=username&value=druglord`
+
+```
+{
+  operator: 'API',
+  children: [
+    {
+      value: 'http://localhost:8080/check-unique',
+    },
+    {
+      value: ['type', 'value'],
+    },
+    { value: 'username' },
+    { value: 'druglord' },
+  ],
+}
+```
+
 # Usage
 
 The query evaluator is implemented in the `evaluateExpression` function:
@@ -239,6 +272,7 @@ The query evaluator is implemented in the `evaluateExpression` function:
 - `objects : [local objects]` -- **array** of local state objects required for the query (see **objectProperties** above)
 - `pgConnection: <postGresConnect object>` (or any valid PostGres connection object, e.g. `Client` from `node-postgres`)
 - `graphQLConnection: { fetch: <fetch object>, endpoint: <URL of GraphQL endpoint>}` -- connection information for a local GraphQL endpoint. Only required if expression contains **graphQL** operator.
+- `APIfetch: <fetch object>` -- required if the API operator is being used. (Note: the reason this must be passed in rather than having the module use `fetch` directly is so it can work in both front- and back-end. The browser provides a native `fetch` method, but this isn't available in Node, which requires the `node-fetch` package. So in order to work in both, the module expects the appropriate variant of the fetch object to be passed in.)
 
 # Examples
 
@@ -482,3 +516,51 @@ It'll work exactly like a regular npm package after that.
 To update to the latest release of the package, run:
 
 `yarn upgrade @openmsupply/expression-evaluator`
+
+<a name="development"></a>
+
+# Development
+
+The source code is located in `src/modules/expression-evaluator` for ongoing development. It's part of this main back-end repo, but has it's own `package.json` and `node_modules` so it can be developed and published independently. This means that in order to work on it you'll need to run `yarn install` from within this folder.
+
+### Publishing a new version of the package
+
+From within the expression-evaluator module's folder:
+
+- Ensure that the module passes all tests:  
+  `yarn test`
+- Build the package:  
+  `yarn build` (outputs to `/lib` folder)
+- Bump the version:  
+  `yarn version patch | minor | major` (updates `package.json` following [semantic versioning](https://www.geeksforgeeks.org/introduction-semantic-versioning/))
+- Publish to Github packages:  
+  `yarn publish`
+
+Then you can bump the minimum version of the package in the dependent projects (front- and back-end in this case, or upgrade as above.)
+
+### GUI expression builder
+
+This is a browser-based dev tool within the expression-evaluator folder (`/expression-evaluate-gui`) to make building complex queries for templates easy to test and debug.
+
+![GUI screenshot](images/query-syntax-gui_screenshot.png)
+
+As it's a stand-alone project, before using it you'll need to run `yarn install` from within
+the **expression-evaluate-gui** folder
+
+You'll also need to add a .env file to the expression-evaluate-gui folder with the following content:
+
+> SKIP_PREFLIGHT_CHECK=true
+
+This prevents errors being thrown due to different projects having different versions of various dependencies.
+
+Settings for database configurations, endpoints and ports are editable in `/src/config.json`
+
+The app can be launched from either this app's folder or the root back-end folder:  
+`yarn gui`
+
+Additional notes:
+
+- It imports the `evaluateExpression` package from the dev folder (not the published package) as this will enable live testing when actually making new changes to the evaluator.
+- `create-react-app` won't allow importing local modules outside the `src` folder. The workaround is to just re-copy the relevant files into this app's src folder on launch. This means that any changes made to the original `evaluateExpression.ts` won't show up with a hot reload -- you'll have to stop and start the app.
+- the `node-postgres` package won't run directly from the browser, so there's a little Express server that also runs with this app that simply relays postgres queries from this app to postgres
+- API calls to local server (e.g. `http://localhost:8080/check-unique)` don't work. I don't fully understand why, but I got round it by specifying a proxy to `http://localhost:8080` in `package.json` -- you just have to put relative links as the URL. i.e. `/check-unique`
