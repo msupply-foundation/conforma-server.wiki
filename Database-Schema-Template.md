@@ -14,7 +14,7 @@ Representation of the application template. All nested elements are accessible v
 
 Whenever a template is modified, the new version is saved as a new template record with a new `version_timestamp`. Different versions of the same base template are connected with the same `code`. The `status` field is used to indicate which version is the current available one.
 
-The `status` can be `'Draft'`, `'Available'` or `'Disabled'`. The version currently active in the system is the one (and only one) marked `'Available'`.
+The `status` can be `'DRAFT'`, `'AVAILABLE'` or `'DISABLED'`. The version currently active in the system is the one (and only one) marked `'AVAILABLE'`.
 
 The `name` is what users of the system will see as the "Application Type" -- e.g. "Drug Registration".
 
@@ -64,7 +64,7 @@ The template permission is the link between users and templates. Each one can be
 
 The `permission_policy_id` link to the actual permission policy to describe what are the policies associated to this template permission.
 
-The `permission_join_id` links this permission to a user/company and `restrictions` would add more specific rules.
+The `permission_join_id` links this permission to a user/organisation and `restrictions` would add more specific rules.
 
 More detailed description of template permissions coming soon: `restrictions`.
 

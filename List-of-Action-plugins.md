@@ -12,23 +12,6 @@ _Action Code:_ **`cLog`**
 
 ---
 
-### **Create User**:
-
-Creates a new User in the database based on user input parameters.
-
-- _Action Code:_ **`createUser`**
-
-| Input parameters<br />(\*required) <br/> | Output properties |
-| ---------------------------------------- | ----------------- |
-| `first_name`\*                           | `userId`          |
-| `last_name`                              | `username`        |
-| `username`\*                             | `firstName`       |
-| `date_of_birth`                          | `lastName`        |
-| `password_hash`\*                        | `email`           |
-| `email`\*                                |                   |
-
----
-
 ### **Change Outcome**:
 
 Set the Outcome of an application to the input parameter ("Pending", "Approved", "Rejected")
@@ -37,14 +20,10 @@ Set the Outcome of an application to the input parameter ("Pending", "Approved",
 
 | Input parameters<br />(\*required) <br/> | Output properties |
 | ---------------------------------------- | ----------------- |
-| `applicationId`\*                        | `applicationId`   |
+| `applicationId`                          | `applicationId`   |
 | `newOutcome`\*                           | `newOutcome`      |
 
-**To-do**:
-
-- update to take either applicationId or applicationSerial input
-- update to use applicationData for application input if not provided
-- output also include serial
+**Note:** If `applicationId` is not provided, the plugin will attempt to retrieve it from `applicationData`.
 
 ---
 
@@ -59,18 +38,14 @@ Changes the application Stage to the next in the sequence
 
 | Input parameters<br />(\*required) <br/> | Output properties |
 | ---------------------------------------- | ----------------- |
-| `applicationId`\*                        | `applicationId`   |
+| `applicationId`                          | `applicationId`   |
 |                                          | `stageNumber`     |
 |                                          | `stageName`       |
 |                                          | `stageId`         |
 |                                          | `status`          |
 |                                          | `statusId`        |
 
-**To-do**:
-
-- update to take either applicationId or applicationSerial
-- update to use applicationData for application input if not provided
-- output also include serial
+**Note:** If `applicationId` is not provided, the plugin will attempt to fetch it from `applicationData`
 
 ---
 
@@ -84,30 +59,63 @@ Changes the application Stage to the next in the sequence
 | ---------------------------------------- | ----------------------------- |
 | `applicationId` or `reviewId`            | `applicationId` or `reviewId` |
 | `newStatus` \*                           | `status`                      |
-|                                          | `statusId`                    |
+| `isReview`                               | `statusId`                    |
 
-Will determine to change status of review or application based on `applicationId` or `reviewId`
+If we are wanting to change the status of a **review**, the parameter `isReview` should be set to `true`. If `applicationId` or `reviewId` are not provided, plugin will try to retrieve from `applicationData`.
 
-**To-do**:
-
-- update to take either applicationId or applicationSerial
-- update to use applicationData for application input if not provided
-- output also include serial
-- also update Status of associated application/review respones (on Submission)
+**Note:**: If `isReview` is not provided, it default to `true` if the Action was triggered by a review. However, this means that if we want to set the status of an Application when a review is triggered, then we will need to explicitly set `isReview: false`.
 
 ---
 
-### **Create Organisation**
+### **Modify Record**
 
-Creates a new Organisation in the database based on user input parameters.
+Creates or updates a database record on any table. Currently used for creating updating/users and organisations.
 
-- _Action Code:_ **`createOrg`**
+- _Action Code:_ **`modifyRecord`**
 
-| Input parameters<br />(\*required) <br/> | Output properties |
-| ---------------------------------------- | ----------------- |
-| `name`\*                                 | `orgId`           |
-| `licence_number`                         | `orgName`         |
-| `address`                                |                   |
+| Input parameters<br />(\*required) <br/> | Output properties    |
+| ---------------------------------------- | -------------------- |
+| `tableName`\*                            | `<tableName>` object |
+| `matchField`                             |                      |
+| `matchValue`                             |                      |
+| `...fields for database record`          |                      |
+
+The Action first checks if a record exists, based on the `matchField` (e.g. `username`) and `matchValue` (e.g. the value of `username` to check). If it exists, the record will be updated, otherwise a new record is created.
+
+If `matchField` is not provided, it will default to `id`.
+
+If `matchValue` is not provided, it will use the value supplied with the record for that field. So you only really need to provide `matchValue` if you're changing the value of `matchField`
+
+For example:
+
+```
+{
+  tableName: 'user',
+  matchField: 'username',
+  username: 'js',
+  email: 'john@msupply.foundation'
+}
+```
+
+This will look for a user record with `username = "js"` and update it if found.
+
+Wheras:
+
+```
+{
+  tableName: 'user',
+  matchField: 'username'
+  matchValue: 'js',
+  username: 'john',
+  email: 'john@msupply.foundation'
+}
+```
+
+This will look for a user record with `username = "js"` and update it with the _new_ username of `john`.
+
+**Note:**
+
+- fields with a value of `null` will be omitted from the database update, so any current values will remain unchanged.
 
 ---
 
@@ -151,15 +159,15 @@ Should be run whenever an application or review is submitted, and it will genera
 
 | Input parameters<br />(\*required) <br/> | Output properties                 |
 | ---------------------------------------- | --------------------------------- |
-| `applicationId`\*                        | `reviewAssignmentIds`             |
+| `applicationId`                          | `reviewAssignmentIds`             |
 | `reviewId`                               | `reviewAssignmentAssignerJoins`   |
-|                                          | `reviewAssignmentAssignerJoinIds` |
+| `isReview`                               | `reviewAssignmentAssignerJoinIds` |
 |                                          | `currentReviewLevel`              |
 |                                          | `nextReviewLevel`                 |
 
 **Notes**:
 
-- if a `reviewId` is not supplied, the Action will generate review assignment records for Stage 1, level 1 review. If it is present, it'll generate records for the _next_ review level (either in the same Stage or level 1 of the next Stage).
+- if `isReview` is NOT `true`, the Action will generate review assignment records for Stage 1, level 1 review. If `true`, it'll generate records for the _next_ review level (either in the same Stage or level 1 of the next Stage).
 - if assignment records already exist (i.e. if it's a re-assignment), they will just be updated (with a new timestamp)
 
 TO-DO:
@@ -175,10 +183,12 @@ When a reviewer self-assigns themselves to a review_assignment (i.e. its status 
 
 - _Action Code:_ **`updateReviewAssignmentsStatus`**
 
-| Input parameters<br />(\*required) <br/>            | Output properties                                     |
-| --------------------------------------------------- | ----------------------------------------------------- |
-| `reviewAssignmentId`\*                              | `reviewAssignmentUpdates` (`array` of `{id, status}`) |
-| `trigger`\* (only executes on `onReviewSelfAssign`) |                                                       |
+| Input parameters<br />(\*required) <br/>             | Output properties                                     |
+| ---------------------------------------------------- | ----------------------------------------------------- |
+| `reviewAssignmentId`\*                               | `reviewAssignmentUpdates` (`array` of `{id, status}`) |
+| `trigger` (only executes on `ON_REVIEW_SELF_ASSIGN`) |                                                       |
+
+**Note:** If `trigger` is not supplied, the plugin will try to infer it from `applicationData`
 
 ---
 
@@ -203,7 +213,9 @@ Updates the applicant visibility of level 1 review responses based on the recomm
 
 | Input parameters<br />(\*required) <br/> | Output properties                      |
 | ---------------------------------------- | -------------------------------------- |
-| `reviewId`\*                             | `reviewResponsesWithUpdatedVisibility` |
+| `reviewId`                               | `reviewResponsesWithUpdatedVisibility` |
+
+**Note:** If `reviewId` is not provided, the plugin will attempt to fetch it from `applicationData`
 
 ---
 
@@ -211,11 +223,16 @@ Updates the applicant visibility of level 1 review responses based on the recomm
 
 When an applicant re-submits an application after making changes, this Action updates the status of associated reviews to determine whether they should be "Pending" or "Locked" (or left as is)
 
-- _Action Code:_ **`updateReviews`**
+- _Action Code:_ **`updateReviewsStatuses`**
 
-| Input parameters<br />(\*required) <br/> | Output properties |
-| ---------------------------------------- | ----------------- |
-| `applicationId`\*                        | `updatedReviews`  |
+| Input parameters<br />(\*required) <br/>                        | Output properties |
+| --------------------------------------------------------------- | ----------------- |
+| `applicationId`                                                 | `updatedReviews`  |
+| `changedApplicationResponses` [Array of applicationResponseIds] |                   |
+
+**Note:** If `applicationId` is not provided, the plugin will attempt to fetch it from `applicationData`
+
+---
 
 ## Core Actions
 

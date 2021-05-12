@@ -18,7 +18,7 @@ The `user_id` links to the Applicant user that created this application.
 
 The `serial` is a string used to display the application number to users - future plan is to allow custom serial numbers.
 
-The `name` will be deduced by the template name + user + company names.
+The `name` will be deduced by the template name + user + organisation names.
 
 The `is_active` is set to `'true'` for all applications that are still in the review process or are in Draft status.
 
@@ -26,7 +26,7 @@ The `is_active` is set to `'false'` for applications that have finished the revi
 
 The `trigger` is updated everytime the application has changes done by users or a scheduler. See more about [triggers](Triggers-and-Actions)
 
-The `outcome` is either `'Pending'`, `'Approved'`, `'Rejected'`. The application is 'Pending' during the review process, each stage will store also the outcome, so it will only be updated to here once the review process is finished resulting in either 'Approved' or 'Rejected'.
+The `outcome` is either `'PENDING'`, `'APPROVED'`, `'REJECTED'`. The application is 'PENDING' during the review process, each stage will store also the outcome, so it will only be updated to here once the review process is finished resulting in either 'APPROVED' or 'REJECTED'.
 
 ### application_section
 
@@ -57,7 +57,7 @@ application changed to each particular status of a stage.
 
 The `application_stage_history_id` links to the application stage (and the application itself).
 
-The `status` is either `'Draft'`, `'Withdrawn'`, `'Submitted'`, `'Changes Required'`, `'Re-submitted'`, `'Completed'`.
+The `status` is either `'DRAFT'`, `'WITHDRAWN'`, `'SUBMITTED'`, `'CHANGES_REQUIRED'`, `'RE_SUBMITTED'`, `'COMPLETED'`.
 
 The `time_created` defined when this status of a stage was created.
 
