@@ -1,6 +1,6 @@
 # Database Schema User
 
-![Database Schema](images/database-schema-user.png)
+[[images/database-schema-user.png|Database Schema]]
 
 # Database Area description: User
 

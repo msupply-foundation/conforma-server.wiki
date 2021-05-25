@@ -4,7 +4,7 @@ The database is constructed in [**PostgreSQL v12**](https://www.postgresql.org/)
 
 Here is the overall schema (work in progress):
 
-![Database Schema](images/database-schema-wip.png)
+[[images/database-schema-wip.png|Database Schema]]
 
 ## Detailed areas
 

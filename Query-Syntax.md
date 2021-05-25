@@ -367,7 +367,7 @@ i.e `{user: "user"}`
 
 Tree structure:
 
-![Example 1 tree diagram](images/query-syntax-example-1.png)
+[[images/query-syntax-example-1.png|Example 1 tree diagram]]
 
 ```
 {
@@ -393,7 +393,7 @@ _Note: this query uses PostGres (pgSQL) operator -- in the app, we’ll probably
 
 Tree structure:
 
-![Example 2 tree diagram](images/query-syntax-example-2.png)
+[[images/query-syntax-example-2.png|Example 2 tree diagram]]
 
 ```
 {
@@ -434,7 +434,7 @@ Tree structure:
 
 Tree structure:
 
-![Example 3 tree diagram](images/query-syntax-example-3b.png)
+[[images/query-syntax-example-3b.png|Example 3 tree diagram]]
 
 ```
 {
@@ -471,7 +471,7 @@ Tree structure:
 
 Tree structure:
 
-![Example 3 tree diagram](images/query-syntax-example-3.png)
+[[images/query-syntax-example-3.png|Example 3 tree diagram]]
 
 ```
 {
@@ -563,9 +563,8 @@ From within the expression-evaluator module's folder:
   `yarn test`
 - Build the package:  
   `yarn build` (outputs to `/lib` folder)
-- Bump the version:  
-  `yarn version patch | minor | major --new-version [version]` (updates `package.json` following [semantic versioning](https://www.geeksforgeeks.org/introduction-semantic-versioning/))
 - Publish to Github packages:  
+  (will prompt you for a new version number -- please follow [semantic versioning](https://www.geeksforgeeks.org/introduction-semantic-versioning/))  
   `yarn publish`
 
 Then you can bump the minimum version of the package in the dependent projects (front- and back-end in this case, or upgrade as above.)
@@ -574,7 +573,7 @@ Then you can bump the minimum version of the package in the dependent projects (
 
 This is a browser-based dev tool within the expression-evaluator folder (`/expression-evaluate-gui`) to make building complex queries for templates easy to test and debug.
 
-![GUI screenshot](images/query-syntax-gui_screenshot.png)
+[[images/query-syntax-gui_screenshot.png|GUI screenshot]]
 
 As it's a stand-alone project, before using it you'll need to run `yarn install` from within
 the **expression-evaluate-gui** folder

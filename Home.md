@@ -19,7 +19,7 @@ Please see [ReadMe](__README) for information about maintaining this documentati
   - [Permissions](Database-Schema-Permission)
   - [Application Template](Database-Schema-Template)
   - [Application](Database-Schema-Application)
-  - [Reviews](Database-Schema-Reviews)
+  - [Reviews](Database-Schema-Review-And-Consolidation)
   - [Questions/Elements](Elements-Questions)
 
 **Modules**

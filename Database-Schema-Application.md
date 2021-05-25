@@ -1,6 +1,6 @@
 # Database Schema Application
 
-![Database Schema](images/database-schema-application.png)
+[[images/database-schema-application.png|Database Schema]]
 
 # Database Area description: Application
 
