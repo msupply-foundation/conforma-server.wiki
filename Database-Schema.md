@@ -11,4 +11,4 @@ Here is the overall schema (work in progress):
 - [Permissions](Database-Schema-Permission)
 - [Application Template](Database-Schema-Template)
 - [Application](Database-Schema-Application)
-- [Reviews]
+- [Reviews](Database-Schema-Review-And-Consolidation)

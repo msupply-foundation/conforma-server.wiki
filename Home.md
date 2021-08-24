@@ -30,6 +30,10 @@ Please see [ReadMe](__README) for information about maintaining this documentati
   - [List of Action plugins](List-of-Action-plugins)
 - [Dynamic Expressions/Queries](Query-Syntax)
 
+**Build and Demo Server**
+
+- [Demo Server Guide](demo_server_guide)
+
 **Misc**
 
 - [List of useful Database functions (to be added)](Funcions)
