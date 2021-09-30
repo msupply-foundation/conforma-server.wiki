@@ -11,7 +11,6 @@ Please see [ReadMe](__README) for information about maintaining this documentati
 - [Overview](Overview)
 - [Glossary](Glossary)
 - [Docker](Docker)
-- [Snapshots](Snapshots)
 
 **Database**
 
@@ -28,6 +27,8 @@ Please see [ReadMe](__README) for information about maintaining this documentati
 - [Triggers & Actions](Triggers-and-Actions)
   - [Action plugin spec](Action-plugin-specification)
   - [List of Action plugins](List-of-Action-plugins)
+  - [List of Core Actions](https://github.com/openmsupply/application-manager-web-app/wiki/List-Core-Actions)
+- [Template Builder](https://github.com/openmsupply/application-manager-web-app/wiki/Template-Builder)
 - [Dynamic Expressions/Queries](Query-Syntax)
 
 **Build and Demo Server**
