@@ -321,16 +321,17 @@ Creates a link between a user and an organisation -- i.e. user is a "member" of 
 
 ### Grant Permissions
 
-Grants permission to user/org -- i.e. creates `permission_join` from user/org to permission name. If org not provided, the permission will be granted to the user only.
+Grants permission to user/org -- i.e. creates `permission_join` from user/org to permission name.
 
 - _Action Code:_ **`grantPermissions`**
 
-| Input parameters<br />(\*required) <br/> | Output properties   |
-| ---------------------------------------- | ------------------- |
-| `username`                               | `permissionJoinIds` |
-| `permissionNames`\* [Array of names]     | `permissionNames`   |
-| `orgName`                                |                     |
-| `orgId`                                  |                     |
+| Input parameters<br />(\*required) <br/> | Output properties                                                                    |
+| ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| `username`  or `userId`                  | `grantedPermissions: { permissionJoinId, permissionNameId, permissionName } [Array]` |
+| `orgName`  or `orgId`                    |                                                                                      |
+| `permissionNames`\* [Array of names]     |                                                                                      |
+
+It is possible to grant a permission to just a user (i.e. user acting without an organisation) or just an organisation (i.e. all members of org). In these cases the "username"/"userId" or "orgName"/"orgId" must be *explicitly* set to `null` -- if either is simply `undefined` the action will return a "Fail" result.
 
 ---
 
@@ -342,13 +343,14 @@ Revokes permissions from to user/org -- i.e. sets the `is_active` field to `fals
 
 | Input parameters<br />(\*required) <br/> | Output properties                                                                    |
 | ---------------------------------------- | ------------------------------------------------------------------------------------ |
-| `username`                               | `revokedPermissions: { permissionJoinId, permissionNameId, permissionName } [Array]` |
+| `username` or `userId`                   | `revokedPermissions: { permissionJoinId, permissionNameId, permissionName } [Array]` |
+| `orgName` or `orgId`                     |                                                                                      |
 | `permissionNames`\* [Array of names]     |                                                                                      |
-| `orgName`                                |                                                                                      |
-| `orgId`                                  |                                                                                      |
 | `isRemovingPermission` (default: `true`) |                                                                                      |
 
 The `isRemovingPermission` parameter specifies whether or not the `permission_join` record should be _deleted_ (the default behaviour) or just set to inactive (which would mean the user can still _view_ their applications but not create new ones, or submit existing). _**NOTE**: This functionality not actually implemented yet in policies/front-end, so only full removal should be used currently -- TO-DO_
+
+See [Grant Permissions](#grant-permissions) above regarding acting on user-only or org-only permission joins.
 
 ---
 
@@ -382,7 +384,7 @@ Should be run whenever an application or review is submitted or re-submitted, an
 
 ### Update Review Assignments
 
-When a reviewer self-assigns themselves to a review_assignment (i.e. its status changes from "Available for self-assignment" to "Assigned") the other review assignment records pertaining to that review/stage/level are marked as "Self-assigned by another" so that no other reviewer can start a review for the same thing.
+When a reviewer self-assigns themselves to a review_assignment (i.e. its status changes from "Available" to "Assigned") the other review assignment records pertaining to that review/stage/level are marked as "is_locked = true" so that no other reviewer can start a review for the same thing.
 
 - _Action Code:_ **`updateReviewAssignmentsStatus`**
 
@@ -480,6 +482,8 @@ Generates a PDF file based on a [Carbone](https://carbone.io/api-reference.html)
 | `templateId`                             |                                            |
 | `userId`                                 |                                            |
 | `additionalData`                         |                                            |
+| `description`                            |                                            |
+| `isOutputDoc`                            |                                            |
 
 
 The Action utilises the internal `generatePDF` function, which is also accessible via the [`/generate-pdf` endpoint](API)
@@ -493,6 +497,8 @@ data: { ...applicationData, ...outputCumulative, additionalData }
 ```
 
 `userId` and `applicationSerial` are not required for functioning, but will be stored as fields in the resulting "file" record. If `applicationSerial` is supplied, the output PDF file will be stored in a subfolder named for the application serial.
+
+Similarly, `description` and `isOutputDoc` (boolean) will populate their respective fields in the "file" record. These are used to mark the "output" documents generated by an application (e.g. licenses, certificates) that show up in the "Documents" tab of the "Review" summary page.
 
 The output object `document` provides the `uniqueId`, `filename`, and `filepath` (relative to server root) of the generated document, so it can be accessed by subsequent actions
 
