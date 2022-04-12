@@ -33,7 +33,8 @@ Please see [ReadMe](__README) for information about maintaining this documentati
 
 **Build and Demo Server**
 
-- [Demo Server Guide](demo_server_guide)
+- [New Server instance](New-Server-Instance)
+- [Demo Server Guide](Demo_Server_Guide)
 
 **Misc**
 
