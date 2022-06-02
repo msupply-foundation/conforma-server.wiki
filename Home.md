@@ -20,6 +20,7 @@ Please see [ReadMe](__README) for information about maintaining this documentati
   - [Application](Database-Schema-Application)
   - [Reviews](Database-Schema-Review-And-Consolidation)
   - [Questions/Elements](Elements-Questions)
+- [Data Migration](Data-Migration)
 
 **Modules**
 
@@ -30,15 +31,14 @@ Please see [ReadMe](__README) for information about maintaining this documentati
   - [List of Core Actions](https://github.com/openmsupply/conforma-web-app/wiki/List-Core-Actions)
 - [Template Builder](https://github.com/openmsupply/conforma-web-app/wiki/Template-Builder)
 - [Dynamic Expressions/Queries](Query-Syntax)
+- [Data Display/Views](Data-View)
+- [Snapshots](Snapshots)
 
 **Build and Demo Server**
 
 - [New Server instance](New-Server-Instance)
-- [Demo Server Guide](Demo_Server_Guide)
-
-**Misc**
-
-- [List of useful Database functions (to be added)](Funcions)
+- [Demo Server Guide](Demo-Server-Guide)
+- [Docker](Docker)
 
 **External**
 
