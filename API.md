@@ -609,4 +609,4 @@ See [Snapshot documentation](Snapshots) for more info
 - POST: `/lookup-table/import`
 - GET: `/lookup-table/export`
 
-See [Lookup table documentation](Lookup-Tables) for more information
+See [Lookup table documentation](https://github.com/openmsupply/conforma-web-app/wiki/Lookup-Tables) for more information
