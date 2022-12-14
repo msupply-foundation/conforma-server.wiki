@@ -1,5 +1,3 @@
-# Database Schema Template
-
 [[images/database-schema-template.png|Database Schema]]
 
 # Database Area description: Template

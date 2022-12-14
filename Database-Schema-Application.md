@@ -1,5 +1,3 @@
-# Database Schema Application
-
 [[images/database-schema-application.png|Database Schema]]
 
 # Database Area description: Application

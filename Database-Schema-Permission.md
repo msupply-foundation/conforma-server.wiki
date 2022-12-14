@@ -1,5 +1,3 @@
-# Database Schema Permission
-
 [[images/database-schema-permission.png|Database Schema]]
 
 ## Database Area description: Permission

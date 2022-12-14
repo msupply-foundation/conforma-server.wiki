@@ -592,6 +592,8 @@ GET: `/all-languages`
 POST: `/remove-language?code=<languageCode>`
 - uninstalls the language from the server
 
+See [Localisation documentation](Localisation) for more info
+
 #### Snapshot endpoints
 
 - GET: `/snapshot/list`

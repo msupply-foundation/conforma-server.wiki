@@ -1,5 +1,3 @@
-# Database Schema User
-
 [[images/database-schema-user.png|Database Schema]]
 
 # Database Area description: User

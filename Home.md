@@ -1,4 +1,4 @@
-## **Conforma** server
+## _Conforma_ server
 
 ### Development Documentation.
 
@@ -8,7 +8,6 @@ Please see [ReadMe](__README) for information about maintaining this documentati
 
 **General**
 
-- [Overview](Overview)
 - [Glossary](Glossary)
 - [Docker](Docker)
 
