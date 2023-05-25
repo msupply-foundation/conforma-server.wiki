@@ -41,6 +41,7 @@ The back-end currently has two server instances which are launched to handle inc
       - [Manage localisations](#manage-localisations)
       - [Snapshot endpoints](#snapshot-endpoints)
       - [Lookup table endpoints](#lookup-table-endpoints)
+      - [Preferences management endpoints](#preference-management-endpoints)
 
 <!-- tocstop -->
 
@@ -472,6 +473,15 @@ It works by finding an event in the `trigger_schedule` table with matching `appl
 }
 ```
 
+#### Lookup table endpoints
+
+- POST: `/lookup-table/import`
+- GET: `/lookup-table/export`
+
+Require either "admin" or "systemManger" permissions.
+
+See [Lookup table documentation](https://github.com/openmsupply/conforma-web-app/wiki/Lookup-Tables) for more info
+
 ---
 
 ### Admin only endpoints
@@ -592,7 +602,7 @@ GET: `/all-languages`
 POST: `/remove-language?code=<languageCode>`
 - uninstalls the language from the server
 
-See [Localisation documentation](Localisation) for more info
+See [Localisation documentation](https://github.com/openmsupply/conforma-web-app/wiki/Localisation) for more info
 
 #### Snapshot endpoints
 
@@ -604,9 +614,11 @@ See [Localisation documentation](Localisation) for more info
 
 See [Snapshot documentation](Snapshots) for more info
 
-#### Lookup table endpoints
+#### Preference management endpoints
 
-- POST: `/lookup-table/import`
-- GET: `/lookup-table/export`
+- GET: `/get-all-prefs`
+- POST: `/set-prefs`
 
-See [Lookup table documentation](https://github.com/openmsupply/conforma-web-app/wiki/Lookup-Tables) for more information
+The difference between these and the [public `get-prefs` endpoint](#get-preferences-endpoint) is that these read and write both web app *and* server preferences, whereas the public `get-prefs` is just for the web app.
+
+See [Preferences documentation](Preferences) for more info
