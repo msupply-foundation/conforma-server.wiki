@@ -27,8 +27,8 @@ Please see [ReadMe](__README) for information about maintaining this documentati
 - [Triggers & Actions](Triggers-and-Actions)
   - [Action plugin spec](Action-plugin-specification)
   - [List of Action plugins](List-of-Action-plugins)
-  - [List of Core Actions](https://github.com/openmsupply/conforma-web-app/wiki/List-Core-Actions)
-- [Template Builder](https://github.com/openmsupply/conforma-web-app/wiki/Template-Builder)
+  - [List of Core Actions](https://github.com/msupply-foundation/conforma-web-app/wiki/List-Core-Actions)
+- [Template Builder](https://github.com/msupply-foundation/conforma-web-app/wiki/Template-Builder)
 - [Dynamic Expressions/Queries](Query-Syntax)
 - [Data Display/Views](Data-View)
 - [Snapshots](Snapshots)
@@ -41,4 +41,4 @@ Please see [ReadMe](__README) for information about maintaining this documentati
 
 **External**
 
-- [Front-end Docs](https://github.com/openmsupply/conforma-web-app/wiki)
+- [Front-end Docs](https://github.com/msupply-foundation/conforma-web-app/wiki)
