@@ -33,8 +33,11 @@ The available properties are as follows (almost  are optional, as the system has
 - **`archiveSchedule`**: Schedule for [archiving system files](File-Archiving), as per the node-schedule syntax above. (Default: twice per week on Weds/Sun at 1:10am UTC)
 - **`archiveMinSize`**: Archive-able files much reach a total size of at least this value (in `MB`), otherwise archiving will be skipped. (Default: `100`)
 - **`archiveFileAgeMinimum`**: The number of days old a file needs to be before it is archived. (Default: 7)
-- **`locale`**: The BCP 47 locale string used for displaying date/times (in the console). See the [Luxon documentation](https://www.science.co.il/language/Locale-codes.php) for more explanation. (Default: "en-US" probably, may depend on host system)
+- **`locale`**: The BCP 47 locale string used for displaying date/times (in the console). See the [Luxon documentation](https://www.science.co.il/language/Locale-codes.php) for more explanation. (Default: "en-US" probably, may depend on host system.) Note that this is distinct from the "locale" value stored in localisations, which affects how dates, etc. appear in the front end.
 - **`timezone`**: The for displaying date/times as well as for the event schedulers (above). See [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) for a full list of available timezone codes. (Default: host system timezone)
+- **`logoutAfterInactivity`**: The front-end will be logged out automatically if user is idle for longer than this (in minutes). The server will also not accept any JWTs older than this. (Default: `60`)  
+If set to `0`, auto logout will be disabled.
+- **`envVars`**: System environment variables can be made available to `applicationData` (so can be used in actions). However, we don't want to expose the entire environment state in this way, so only environment variables that are explicitly listed here (as an array of strings) will be passed through. These will be accessible at `environmentData.env` within the `applicationData` object.
 
 ### Web app
 
@@ -47,6 +50,7 @@ The available properties are as follows (almost  are optional, as the system has
 - **`style`**: A limited range of CSS overrides. Currently only `headerBgColor` is supported (which changes the color of the app's main header)
 - **`siteHost`**: The canonical host domain that the live version of the site will be served from. This is how the system can determine if it is a "live" or "testing" site -- by comparing this value against the current url. If not specified, the system will be treated like a "live" system regardless of where it's actually running.
 - **`googleAnalyticsId`**: The web app has support for Google Analytics tracking. If you want to use it, enter your Analytics ID here. Note: this requires `siteHost` to be set correctly -- analytics will only work when the browser URL matches this value (so we don't enable tracking on test or dev systems).
+- **`showDocumentModal`**: If `true`, will display documents (when clicked to view) in a modal overlay rather than opening in a new tab. Will fallback to global system preference.
 - **`helpLinks`**: Any links that should appear in the "Help" menu (along with "help docs" defined in the database). Should be an array of these objects:  
   ```
   {

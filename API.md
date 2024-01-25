@@ -459,6 +459,15 @@ Require either "admin" or "systemManger" permissions.
 
 See [Lookup table documentation](https://github.com/msupply-foundation/conforma-web-app/wiki/Lookup-Tables) for more info
 
+
+#### External API access
+
+POST: `/external-api/<name>/<route>`
+
+A "relay" endpoint for querying third-party APIs that require authentication or other restrictions that we don't want the front-end to have access to.
+
+See [External API Access](External-API-Access) for further detail.
+
 ---
 
 ### Admin only endpoints
@@ -599,3 +608,9 @@ See [Snapshot documentation](Snapshots) for more info
 The difference between these and the [public `get-prefs` endpoint](#get-preferences-endpoint) is that these read and write both web app *and* server preferences, whereas the public `get-prefs` is just for the web app.
 
 See [Preferences documentation](Preferences) for more info
+
+#### Raw data access
+
+- GET: `/raw-data/<dataTable>/<id>`
+
+Normally, data table data is accessed from the front-end via [Data Views](Data-View). However, this data is structured and formatted for presentation. Occasionally, an Admin template may require access to the raw database data from a data table, so this endpoint provides such a mechanism.
