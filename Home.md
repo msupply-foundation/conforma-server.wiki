@@ -38,6 +38,7 @@ Please see [ReadMe](__README) for information about maintaining this documentati
 - [New Server instance](New-Server-Instance)
 - [Demo Server Guide](Demo-Server-Guide)
 - [Docker](Docker)
+- [Performance-Tweaks-Guide](Performance-Tweaks-Guide)
 
 **External**
 

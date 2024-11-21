@@ -23,6 +23,7 @@ The available properties are as follows (almost  are optional, as the system has
   Note: the **password** is not stored here, for security reasons. It must be passed in to the server as and environment variable: `SMTP_PASSWORD`. This should be in an `.env` file for development, or as part of the server start-up command for a live server.
 - **`systemManagerPermissionName`**: The "system manager" is a special permission that has certain system management rights (but not as extensive as "Admin"). Any existing permission name can be used for this special permission, in which case it should be specified here. (Default: `systemManager`)
 - **`managerCanEditLookupTables`**: If `true`, then users with the above management permission are also allowed to view/edit lookup tables. (Default: `true`)
+- **`managerCanEditLocalisation`**: Same as `managerCanEditLookupTables` but for managing [localisation configuration](https://github.com/msupply-foundation/conforma-web-app/wiki/Localisation).
 - **`previewDocsMinKeepTime`**: Documents generated as part of the Preview functionality will be periodically cleaned up, as they have no lasting use. It should be a Postgres duration string. (Default: "2 hours").
 - **`fileCleanupSchedule`**: The schedule for cleaning up (deleting) and missing files, orphan file database records, and files marked as "to be deleted" (e.g Preview docs), as per the node-schedule syntax above. (Default: daily at 1:05am UTC)
 - **`backupSchedule`**: How often system backups should run, as per the node-schedule syntax above. (Default: daily at 1:15am UTC)
@@ -38,6 +39,7 @@ The available properties are as follows (almost  are optional, as the system has
 - **`logoutAfterInactivity`**: The front-end will be logged out automatically if user is idle for longer than this (in minutes). The server will also not accept any JWTs older than this. (Default: `60`)  
 If set to `0`, auto logout will be disabled.
 - **`envVars`**: System environment variables can be made available to `applicationData` (so can be used in actions). However, we don't want to expose the entire environment state in this way, so only environment variables that are explicitly listed here (as an array of strings) will be passed through. These will be accessible at `environmentData.env` within the `applicationData` object.
+- **`maintenanceSite`**: When the server is put into "Maintenance" mode (by an Admin), users will be re-directed to this site. (Default: `https://msupply.foundation/projects/conforma`)
 
 ### Web app
 
